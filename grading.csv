@@ -1,0 +1,5 @@
+size,front,left,back,right,castLeft,castRight,pickLeft,pickRight,statedBody,statedLeft,statedRight
+S,44,24,44,24,6,6,6,6,100,30,30
+M,52,30,52,30,8,8,8,8,120,38,38
+L,68,39,68,39,10,10,10,10,154,49,49
+XL,72,41,72,43,10,12,9,11,166,50,54

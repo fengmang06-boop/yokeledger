@@ -1,15 +1,17 @@
 # YokeLedger · Check a sweater before you split for sleeves
 
-**[Try the checker online](https://yokeledger.comet-mink-8698.chatgpt.site/)** · [Download the offline ZIP](https://github.com/fengmang06-boop/yokeledger/releases/download/v1.0.1/YokeLedger-1.0.1.zip) · [Example CSV](example.csv) · [Expected report](audit.csv)
+**[Try the checker online](https://yokeledger.comet-mink-8698.chatgpt.site/?src=github)** · [Download the offline ZIP](https://github.com/fengmang06-boop/yokeledger/releases/download/v1.0.1/YokeLedger-1.0.1.zip) · [Example CSV](example.csv) · [Expected report](audit.csv)
+
+**Editing a paid pattern?** [Check a 12-column grading sheet](https://yokeledger.comet-mink-8698.chatgpt.site/pattern-check/?src=github) or use the [four-size review with answer key](GRADING.md). The online checker flags the two-stitch error in L and accepts the intentional asymmetry in XL. Test it for free before buying commercial rights.
 
 A total of **164 stitches** can still leave you with uneven sleeves. Compare the four sections separately while the stitches are on your needles. Designers can check the printed totals in up to 40 sizes at a time.
 
 | What do you have in front of you? | Start here |
 | --- | --- |
-| Just the yoke total and held sleeves | [Free sleeve split calculator and printable worksheet](https://yokeledger.comet-mink-8698.chatgpt.site/sleeve-check/) |
-| A sweater with the right total but uneven sleeves | [Check the markers in example M](https://yokeledger.comet-mink-8698.chatgpt.site/#sleeves) |
-| A pattern draft with several sizes | [Check the printed total in example L](https://yokeledger.comet-mink-8698.chatgpt.site/#design) |
-| トップダウンの袖分けで目数が合わない | [身頃と左右の袖の目数を計算する](https://yokeledger.comet-mink-8698.chatgpt.site/ja/) |
+| Just the yoke total and held sleeves | [Free sleeve split calculator and printable worksheet](https://yokeledger.comet-mink-8698.chatgpt.site/sleeve-check/?src=github) |
+| A sweater with the right total but uneven sleeves | [Check the markers in example M](https://yokeledger.comet-mink-8698.chatgpt.site/?src=github#sleeves) |
+| A pattern draft with several sizes | [Check the printed total in example L](https://yokeledger.comet-mink-8698.chatgpt.site/?src=github#design) |
+| トップダウンの袖分けで目数が合わない | [身頃と左右の袖の目数を計算する](https://yokeledger.comet-mink-8698.chatgpt.site/ja/?src=github) |
 
 All examples work without an account or pattern upload. The full checker supports English and Chinese. The quick calculator is available in English and Japanese.
 
