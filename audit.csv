@@ -1,0 +1,25 @@
+size,count_status,castLeft,castRight,pickLeft,pickRight,section,pattern_math,counted_or_projected,difference,printed,math_minus_printed
+S,round,6,6,6,6,front,34,36,2,,
+S,round,6,6,6,6,left sleeve,16,18,2,,
+S,round,6,6,6,6,back,34,36,2,,
+S,round,6,6,6,6,right sleeve,16,18,2,,
+S,round,6,6,6,6,yoke,100,108,8,,
+S,round,6,6,6,6,body after cast-on,80,84,4,80,0
+S,round,6,6,6,6,left after pickup,22,24,2,22,0
+S,round,6,6,6,6,right after pickup,22,24,2,22,0
+M,offset,8,8,8,8,front,52,52,0,,
+M,offset,8,8,8,8,left sleeve,30,28,-2,,
+M,offset,8,8,8,8,back,52,52,0,,
+M,offset,8,8,8,8,right sleeve,30,32,2,,
+M,offset,8,8,8,8,yoke,164,164,0,,
+M,offset,8,8,8,8,body after cast-on,120,120,0,120,0
+M,offset,8,8,8,8,left after pickup,38,36,-2,38,0
+M,offset,8,8,8,8,right after pickup,38,40,2,38,0
+L,match,10,10,10,10,front,68,68,0,,
+L,match,10,10,10,10,left sleeve,39,39,0,,
+L,match,10,10,10,10,back,68,68,0,,
+L,match,10,10,10,10,right sleeve,39,39,0,,
+L,match,10,10,10,10,yoke,214,214,0,,
+L,match,10,10,10,10,body after cast-on,156,156,0,154,2
+L,match,10,10,10,10,left after pickup,49,49,0,49,0
+L,match,10,10,10,10,right after pickup,49,49,0,49,0

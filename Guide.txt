@@ -1,0 +1,10 @@
+YokeLedger 1.0
+Open YokeLedger-1.0.html in desktop Chrome or Edge. No account or upload.
+S has eight extra stitches. M has the right total but the sleeves differ by two.
+L has correct counted sections but the printed body total is two stitches short.
+To start your own set, use Paste sizes. Paste the contents of example.csv and edit each line before importing. Use a spreadsheet with size labels formatted as text. Do not include customer names. For a single size use just one line.
+Save inputs before closing. Re-open by pasting the saved input CSV. Audit CSV is for review only. Differences mean counted minus expected, or calculated minus printed for the last column. Blank printed totals are unchecked. Do not use this check alone to decide whether to unravel.
+Free for personal projects and evaluation. The Studio license covers commercial use by one person for v1.0. No resale or redistribution of software. Support and refund requests via service@mensskull.com.
+
+打开 HTML 文件。S 码演示总数多八针，M 码演示左右抵消，L 码演示标注错两针。
+点击“批量粘贴”，可仅填一行。输入示例见 example.csv。关闭前保存输入表。audit.csv 为报告示例，不能用于恢复。不要在尺码里输入人名等个人信息。

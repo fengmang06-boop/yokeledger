@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Check top-down sweater stitch counts before you split for sleeves. Spot offsetting errors and project body and sleeve counts across sizes. Works offline.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>YokeLedger · Raglan stitch count checker</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f5fa;color:#202842;font:1rem/1.5 "Segoe UI",Arial,sans-serif;--blue:#293baf;--line:#dfe3ee;--muted:#505c79;--bad:#a33518}button,input,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation;cursor:pointer}button,a.btn{font-weight:600;font-size:.91rem;border:0;background:#edf0fb;color:var(--blue);border-radius:9px;padding:10px 14px;text-decoration:none}button:hover,a.btn:hover{background:#dfe5fe}button:disabled{opacity:.45;cursor:default}.primary,a.btn{background:var(--blue);color:white}.primary:hover,a.btn:hover{background:#212c84}a{color:var(--blue)}:focus-visible{outline:3px solid #6184ef;outline-offset:2px}.wrap{max-width:1140px;margin:auto;padding:0 26px}header{background:white;border-bottom:1px solid var(--line)}.bar,.line,.tools,.brand,nav,.intro,#cases,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bar{min-height:72px}.brand{font-size:1.32rem;letter-spacing:-.04em}.tools,#cases{justify-content:flex-start;gap:7px}.bar a{font-size:.92rem;text-decoration:none;margin-right:14px;font-weight:600}.intro{padding:36px 0 26px}h1,h2,h3,p{margin:0}h1{font:normal clamp(2rem,4.5vw,3.45rem)/1.18 Georgia,serif;letter-spacing:-.045em}h2{font-size:1.28rem;letter-spacing:-.025em}h3{font-size:1rem;margin-top:22px}p{color:var(--muted);margin-top:9px}.intro p{font-size:1.06rem}.outline{border:1px solid #b1bce5;background:transparent}nav{margin-bottom:14px}#cases{max-width:100%}#cases button{min-width:54px;border:1px solid #d7dcf0;background:white;overflow-wrap:anywhere}#cases button[aria-pressed=true]{background:var(--blue);color:white}.grid,.info{display:grid;grid-template-columns:1fr 1.05fr;gap:20px}.paper,aside{border:1px solid var(--line);background:#fff;padding:26px;border-radius:19px;min-width:0;box-shadow:0 4px 12px #15286604}.idline{margin:19px 0 10px}.idline input{width:110px;text-align:left;margin-left:8px}input,textarea{border:1px solid #bcc6dd;border-radius:8px;padding:8px 10px;min-width:0;width:100%;background:#fcfdff}input{font-size:1.06rem;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}input[aria-invalid=true]{border-color:var(--bad);background:#fff0e8}.matrix{display:grid;grid-template-columns:1.38fr 1fr 1fr;align-items:center;gap:8px 12px}.matrix>small{text-align:center;font-weight:600}.fine,small,footer{font-size:.88rem;line-height:1.5;color:var(--muted)}#arm{margin:8px 0}.paper>.line:last-child{margin-top:20px}#out{background:#eff0ff;border-color:#d4daf7;display:flex;flex-direction:column}.status{background:#ffdfcb;color:#862d0d;padding:5px 10px;border-radius:7px;font-weight:600;font-size:.9rem}.ok{background:#cef5cb;color:#11543d}#out svg{width:100%;display:block;max-height:298px;margin:6px auto;font-family:"Segoe UI",Arial,sans-serif}.hint{color:#26346a;background:#ffffffbc;border-radius:11px;padding:12px 15px;margin:5px 0 18px}.bad,#importError{color:var(--bad);font-weight:600}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:8px 5px;border-bottom:1px solid #cfd6ef}th{font-size:.88rem;color:#505a79}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere}td{font-weight:600}.summary{margin-top:20px}#all{overflow:auto;margin-top:16px}#all table{min-width:630px}.info{padding:36px 5px 42px;gap:52px}.info p{line-height:1.6}#purchase{margin:20px 0}footer{padding:20px 0;border-top:1px solid var(--line)}aside{margin-bottom:20px}code{display:block;margin:12px 0;overflow-wrap:anywhere}textarea{display:block;margin-bottom:12px;font-family:monospace;font-size:.91rem}
+@media(max-width:850px){.grid,.info{grid-template-columns:1fr}.wrap{max-width:660px}.info{gap:26px}.intro{padding:22px 0}.intro p{font-size:1rem}}
+@media(max-width:540px){.wrap{padding:0 13px}.bar{min-height:62px}.brand{font-size:1.12rem;gap:6px}.brand svg{width:30px}.bar a{margin:0;font-size:.85rem}.paper,aside{padding:16px 13px}h2{font-size:1.12rem}button{font-size:.88rem;padding:10px 11px}.matrix{gap:8px}.grid{gap:14px}td,th{padding:8px 3px}.info{padding:25px 4px}#out svg{margin:10px auto}.intro{gap:16px}}
+@media print{header,nav,.intro p,button,.info,aside,#inputs,.summary .fine,footer,#download{display:none!important}.wrap{max-width:none;padding:0}.grid{display:block}.paper,#out,body{background:white;box-shadow:none;border:none;padding:0}h1{font-size:24pt}.intro{padding:10px 0}#out svg{height:175px}#all{overflow:visible}#all table{min-width:0}td,th{font-size:10pt}tr{break-inside:avoid}thead{display:table-header-group}}
+ #printed{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}#printed label{font-size:.9rem;color:var(--muted);min-width:0}#printed input{margin-top:4px}h2{overflow-wrap:anywhere}#cases button{max-width:100%}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><b class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="11" fill="#293baf"/><path d="M9 12q6 2 12 11q6-9 12-11M9 21q6 2 12 11q6-9 12-11" stroke="#d1ff90" fill="none" stroke-width="4.5" stroke-linecap="round"/></svg>YokeLedger</b><div class="tools"><a href="#license" data-t="studio"></a><button id="lang"></button></div></div></header>
+<main class="wrap">
+<section class="intro"><div><h1 data-t="title"></h1><p data-t="subtitle"></p></div><button id="download" class="outline" data-t="download"></button></section>
+<nav><div id="cases"></div><div class="tools"><button id="add" data-t="add"></button><button id="batch" data-t="batch"></button></div></nav>
+<aside id="importBox" hidden>
+<h2 data-t="batch"></h2><p data-t="format"></p>
+<code id="columns"></code>
+<textarea id="paste" rows="5" spellcheck="false" aria-label="CSV / TSV"></textarea>
+<div class="tools"><button id="importNow" class="primary" data-t="importNow"></button><button id="sample" data-t="sample"></button><button id="cancel" data-t="cancel"></button></div>
+<strong role="alert" id="importError"></strong>
+</aside>
+<div class="grid">
+<section class="paper" id="inputs">
+<div class="line"><h2 data-t="counts"></h2><div class="tools"><button id="copy" data-t="copy"></button><button id="remove" data-t="remove"></button></div></div>
+<div class="line idline"><label><span data-t="size"></span> <input id="size" maxlength="24" autocomplete="off"></label><small id="mode"></small></div>
+<div id="form"></div>
+<p class="fine" data-t="edge"></p>
+<h3 data-t="arm"></h3>
+<div id="arm"></div>
+<p class="fine" data-t="pickup"></p>
+<h3 data-t="printed"></h3>
+<div id="printed"></div>
+<p class="fine" data-t="optional"></p>
+<div class="line"><button id="clear" data-t="clear"></button><button id="example" data-t="example"></button></div>
+</section>
+<section id="out" class="paper" aria-live="polite"></section>
+</div>
+<section class="paper summary"><div class="line"><h2 data-t="summary"></h2><div class="tools"><button id="save" data-t="save"></button><button id="report" data-t="report"></button><button id="print" class="primary" data-t="print"></button></div></div>
+<p class="fine" data-t="privacy"></p><div id="all"></div></section>
+<section class="info"><article><h2 data-t="guide"></h2><p data-t="how"></p><p data-t="limits"></p></article><article id="license"><h2 data-t="studio"></h2><p data-t="terms"></p><div id="purchase"></div><p class="fine" data-t="support"></p></article></section>
+<footer>YokeLedger 1.0 <span data-t="footer"></span></footer>
+</main><script>'use strict'
+const Yoke=(()=>{
+ const keys='size front left back right actualFront actualLeft actualBack actualRight castLeft castRight pickLeft pickRight statedBody statedLeft statedRight'.split(' ')
+ const examples=[
+ ['S',34,16,34,16,36,18,36,18,6,6,6,6,80,22,22],
+ ['M',52,30,52,30,52,28,52,32,8,8,8,8,120,38,38],
+ ['L',68,39,68,39,68,39,68,39,10,10,10,10,154,49,49]]
+ function validate(row) {
+   if(!Array.isArray(row)||![13,16].includes(row.length))throw Error('columns')
+   if(row.length===13)row=row.concat('','','')
+   const label=String(row[0]).trim()
+   if(!/^[\p{L}\p{N}][\p{L}\p{N} ._+/-]{0,23}$/u.test(label))throw Error('size')
+   return [label,...row.slice(1).map((v,i)=>{
+     if(i>=12&&v==='')return ''
+     if((typeof v!=='number'&&typeof v!=='string')||!/^\d{1,5}$/.test(String(v).trim())||(+v===0&&(i<8||i>=12))||+v>(i<12?9999:39996))throw Error(keys[i+1])
+     return +v
+   })]
+ }
+ function run(row){
+   const r=validate(row)
+   const [cl,cr,pl,pr]=r.slice(9)
+   function totals([f,l,b,h]){
+     return [f,l,b,h,f+l+b+h,f+b+cl+cr,l+pl,h+pr]
+   }
+   const goal=totals(r.slice(1,5)), now=totals(r.slice(5,9))
+   const diff=now.map((n,i)=>n-goal[i]), d=diff.slice(0,4)
+   const state=d.every(n=>!n)?'match':!diff[4]?'offset':d.every(n=>n===d[0])&&d[0]%2===0?'round':'review'
+   const proof=r.slice(13).map((v,i)=>v===''?null:goal[i+5]-v)
+   const conflict=proof.some(v=>v!==null&&v!==0)
+   return {row:r,goal,now,diff,state,proof,conflict}
+ }
+ function parse(src){
+   if(typeof src!=='string'||src.length>50000)throw Error('limit')
+   const lines=src.replace(/^\ufeff/,'').replace(/[\r\n]+$/,'').split(/\r\n?|\n/)
+   if(!lines[0])throw Error('empty')
+   const delim=lines[0].includes('\t')?'\t':','
+   if(lines[0].trim()===keys.join(delim))lines.shift()
+   if(!lines.length||lines.length>40)throw Error('limit')
+   const seen=new Set()
+   return lines.map((l,i)=>{
+     try {
+       const row=validate(l.split(delim)),id=row[0].toUpperCase()
+       if(seen.has(id))throw Error('duplicate')
+       seen.add(id)
+       return row
+     }catch(e){throw Error((i+1)+' · '+e.message)}
+   })
+ }
+ function csv(rows){return [keys,...rows.map(validate)].map(r=>r.join(',')).join('\r\n')}
+ function audit(rows){
+   const head=['size','count_status',...keys.slice(9,13),'section','pattern_math','counted_or_projected','difference','printed','math_minus_printed']
+   const names=['front','left sleeve','back','right sleeve','yoke','body after cast-on','left after pickup','right after pickup']
+   return [head,...rows.flatMap(r=>{
+    const {row,goal,now,diff,state,proof}=run(r)
+    return names.map((n,i)=>[row[0],state,...row.slice(9,13),n,goal[i],now[i],diff[i],i<5?'':row[i+8],i<5?'':proof[i-5]??''])
+   })].map(a=>a.join(',')).join('\r\n')
+ }
+ return {run,parse,examples,keys,csv,audit,validate}
+})()
+if(typeof module!=='undefined')module.exports=Yoke
+
+</script><script>const checkout="https://buy.stripe.com/5kQ7sL05N0fV7p6gyh8Zq0k";
+const labels={
+ printed:['Printed totals · optional','图解标注的结果 · 选填'],optional:['Body and sleeves after the split, in that order. Leave unknown values blank. For batch import append all three columns or omit all three.','按衣身、左袖、右袖填写分袖后的图解针数。未知留空。批量导入时末三列可一起省略。'],proof:['Calculated minus printed','计算值减图解标注值'],conflict:['Check printed totals','图解标注有差'],unverified:['No printed totals entered','未填图解标注值'],
+ studio:['Studio license','商业授权'], title:['Check before you split.','分袖前，先核一次针数。'], subtitle:['Compare four sweater sections and see what will land on each needle.','核对毛衣四个分区，预览分袖后衣身和左右袖的针数。'],
+ download:['Download offline tool','下载离线版'],add:['Add size','新增尺码'],batch:['Paste sizes','批量粘贴'],counts:['Section counts','分区针数'],size:['Size','尺码'],copy:['Copy targets','沿用目标数'],remove:['Delete','删除'],arm:['At each underarm','两侧腋下'],edge:['Looking down as the wearer. Assign each raglan line to its final section once.','以穿着者左右为准。每条插肩线归到最终所属分区，只算一次。'],pickup:['Cast-on adds to the body. Pick-up is the net number added to each held sleeve, including any immediate corner decreases. Enter 0 if none.','起针计入衣身。挑针填每只袖子恢复编织时净增加的针数，扣除当场减掉的角针。没有则填 0。'],
+ clear:['Clear size','清空本码'],example:['Restore examples','恢复示例'],summary:['Size review','逐码复核'],save:['Save inputs','保存输入'],report:['Audit CSV','导出核对表'],print:['Print / PDF','打印 / PDF'],
+ privacy:['Only in this tab. Save inputs before you close it. Paste that CSV back to resume. The audit is a separate report.','数据只保留在当前页面。关闭前保存输入，下次粘贴输入 CSV 恢复。核对表仅供阅读。'],
+ guide:['How to read the counts','如何看结果'],how:['Use the same point in the pattern for both columns. Body = front + back + both cast-ons. Each sleeve = its held stitches + its own net pick-up. A positive difference means extra stitches. Try M to see how two errors cancel out.','两列必须对应图解中同一位置。衣身为前后片加两侧起针，每袖为该袖留针加同侧净挑针。正差代表多针。试试 M 码，观察左右差异如何抵消。'],
+ limits:['For top-down sweaters with four known section counts. No other shaping at the split. Both projections use the same underarm plan. Check separately against your written pattern. This does not assess fit, gauge or the cause of an error.','适用于已知四个分区针数、自上而下且分袖时无其他加减针的毛衣。两列按相同腋下方案推算，请另与原图解核对。不判断松量、密度或真正错因。'],
+ terms:['Free for personal projects and evaluation. One named user may use version 1.0 for paid design, classes and client reports with a Studio license. No redistribution of the software.','个人项目和评估免费。商业授权允许一人使用 1.0 版进行收费设计、教学和客户报告交付。不得转售或分发软件。'],
+ support:['Desktop Chrome or Edge. Save the HTML file and open it offline. For help or refund requests, email service@mensskull.com with the date and purchase email. Never send card or pattern details.','建议桌面版 Chrome 或 Edge，保存 HTML 文件后离线打开。如需帮助或申请退款，联系 service@mensskull.com，提供购买日期和邮箱即可。请勿发送卡号和图解。'],
+ footer:['Runs locally · No account or file uploads','本地运算 · 无需账号，无需上传'],
+ format:['Paste one row per size, up to 40. Use commas or spreadsheet tabs. Enter size, four targets, four counts (front, left sleeve, back, right sleeve), then cast-on left and right, pick-up left and right. An exact header is optional. No quotes. Replaces the current set after confirmation.','每码一行，最多 40 码，使用逗号或表格制表符。依次填尺码、四区目标、四区实数（前片、左袖、后片、右袖），再填左右起针和左右净挑针。首行可含下方原样表头。不加引号，确认后替换整组。'],
+ importNow:['Check and replace','校验并替换'],sample:['Fill example CSV','填入示例 CSV'],cancel:['Close','关闭'],
+ match:['All four match','四区一致'],offset:['Hidden imbalance','总数相同，分区有差'],round:['Check increase rounds','核查加针圈'],review:['Check sections','分区有差'],
+ diff:['Difference','差值'],goal:['Pattern','图解'],now:['Counted','实数'],proj:['Projected','推算'],split:['After split','分袖后'],front:['Front','前片'],left:['Left sleeve','左袖'],back:['Back','后片'],right:['Right sleeve','右袖'],body:['Body','衣身'],yoke:['Yoke','育克'],cast:['Cast-on','起针'],pick:['Net pick-up','净挑针'],L:['Left','左侧'],R:['Right','右侧'],demo:['Example data','示例数据'],own:['Edited locally','本地数据'],
+ replace:['Replace existing values? Save inputs first if you need them.','确定覆盖原数据？如需保留请先保存输入。'],error:['Check the highlighted fields. Give each size a unique name starting with a letter or number. Use whole stitches from 1 to 9999. Underarms may be zero.','请检查标出的输入项。尺码名以字母、汉字或数字开头，且不能重复。针数限 1 至 9999 的整数，腋下可为零。'],
+ buying:['One payment of US$6.90 to MENSSKULL via Stripe. Download and test first. Successful payment grants commercial use. Keep your paid receipt or payment record. No activation, extra files, subscription or automatic delivery email. A refunded payment ends the license.','通过 Stripe 一次支付 6.90 美元给 MENSSKULL。请先下载试用。支付成功后获得商用权，保留已付款凭证。无需激活，无额外文件、订阅或自动发货邮件。退款后授权终止。'],
+ buy:['Buy Studio · $6.90','购买商用权 · $6.90'],pending:['Commercial checkout is closed. Personal use is free.','商业购买暂未开放，个人使用免费。'],
+ matchText:['Your section counts agree. Check the projected numbers below against the next step in your pattern.','各区相符。请将下方推算结果与图解下一步单独核对。'],
+ offsetText:['The yoke total hides a mismatch. Recheck marker placement and which side owns each raglan line.','总数掩盖了分区差异。请重新检查记号扣位置与各条插肩线的归属。'],
+ reviewText:['Recount the marked sections separately. Check the size column before changing stitches.','请分区复数有差异的部分，再核对所选尺码，暂勿改针。'],
+ status:['Check','核查'],invalid:['Incomplete','待补全'],edit:['Edit','编辑'],badImport:['Import stopped. Check data row and field','导入已停止，请核对数据行号与字段'],missing:['Check the incomplete sizes before exporting.','请先补全所有尺码再导出。']
+}
+
+const $=id=>document.getElementById(id), field=i=>$(Yoke.keys[i])
+let zh=navigator.language.startsWith('zh'),rows=structuredClone(Yoke.examples),index=0,demo=true
+const t=k=>labels[k][zh?1:0],names=['front','left','back','right'],signed=n=>n>0?'+'+n:String(n)
+function matrix(id,heads,names,base){
+ const entry=(i,n,col)=>'<input inputmode="numeric" autocomplete="off" id="'+Yoke.keys[i]+'" aria-label="'+t(n)+' · '+t(col)+'">'
+ $(id).innerHTML='<div class="matrix"><div></div>'+heads.map(k=>'<small>'+t(k)+'</small>').join('')+names.map((n,i)=>'<span>'+t(n)+'</span>'+entry(base+i,n,heads[0])+entry(base+i+names.length,n,heads[1])).join('')+'</div>'
+}
+function localize(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+ $('lang').textContent=zh?'English':'中文'
+ $('columns').textContent=Yoke.keys.join(',')
+ matrix('form',['goal','now'],names,1)
+ matrix('arm',['L','R'],['cast','pick'],9)
+ // Underarms are stored as paired L/R values, not column order.
+ const inputs=$('arm').querySelectorAll('input')
+ ;[9,10,11,12].forEach((n,i)=>inputs[i].id=Yoke.keys[n])
+ $('printed').innerHTML=['body','left','right'].map((n,i)=>'<label>'+t(n)+'<input inputmode="numeric" autocomplete="off" id="'+Yoke.keys[13+i]+'"></label>').join('')
+ $('purchase').innerHTML=checkout?'<p>'+t('buying')+'</p><br><a class="btn" href="'+checkout+'" target="_blank" rel="noreferrer">'+t('buy')+'</a>':'<b>'+t('pending')+'</b>'
+ show()
+}
+function show(){
+ rows[index].forEach((v,i)=>field(i).value=v)
+ render()
+}
+function diagram(a){
+ const cells=[[200,207,0],[59,124,1],[200,39,2],[341,124,3]]
+ const box=(x,y,i)=>'<g transform="translate('+x+' '+y+')"><rect x="-54" y="-29" width="108" height="58" rx="13" fill="'+(a.diff[i]?'#ffdfcb':'#fff')+'"/><text y="-7" font-size="14">'+t(names[i])+'</text><text y="16" font-size="19" font-weight="700">'+a.now[i]+'<tspan fill="'+(a.diff[i]?'#9a3013':'#23704b')+'" font-size="15"> '+signed(a.diff[i])+'</tspan></text></g>'
+ return '<svg viewBox="0 0 400 248" role="img" aria-label="'+names.map((n,i)=>t(n)+' '+a.now[i]+' ('+signed(a.diff[i])+')').join(', ')+'"><defs><pattern id="knit" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M1 1L5 7L9 1" stroke="#fff" stroke-opacity=".24" stroke-width="1.8" fill="none"/></pattern><path id="shape" d="M167 71Q200 96 233 71L272 91L300 164L268 176L247 131L247 201H153V131L132 176L100 164L128 91Z"/></defs><use href="#shape" fill="#3549bc"/><use href="#shape" fill="url(#knit)"/><path d="M166 71Q200 102 234 71M102 158L134 170M266 170L298 158" stroke="#b1e891" fill="none" stroke-width="9"/><path d="M167 76L153 131H247L233 76M153 131L116 115M247 131L284 115" stroke="#eaffbf" stroke-width="2" stroke-dasharray="4 4" fill="none"/><g text-anchor="middle" fill="#212d54">'+cells.map(x=>box(...x)).join('')+'</g></svg>'
+}
+function result(a){
+ const {row,goal,now,diff,state,proof,conflict}=a
+ const count=Math.abs(diff[0]/2)
+ const hint=state!=='round'?t(state+'Text'):zh?'每区相差 '+signed(diff[0])+' 针。若每圈每区加 2 针，这相当于'+(diff[0]>0?'多':'少')+'织 '+count+' 个加针圈。请先核对圈数和记号扣。':'Each section is off by '+signed(diff[0])+'. At two increases per section, that equals '+count+(diff[0]>0?' extra':' missing')+' increase round'+(count===1?'':'s')+'. Check rounds and markers first.'
+ const discrepancies=proof.map((v,i)=>v===null?'':t(['body','left','right'][i])+' '+signed(v)).filter(Boolean).join(' · ')
+ const proofline='<p class="'+(conflict?'bad':'fine')+'">'+(discrepancies?t('proof')+' · '+discrepancies:t('unverified'))+'</p>'
+ return '<div class="line"><h2>'+t('size')+' '+row[0]+'</h2><span class="status '+(state==='match'&&!conflict?'ok':'')+'">'+t(conflict?'conflict':state)+'</span></div>'+diagram(a)+'<div class="hint">'+hint+'</div><table><thead><tr>'+['split','goal','proj','diff'].map(k=>'<th>'+t(k)+'</th>').join('')+'</tr></thead><tbody>'+['yoke','body','left','right'].map((k,j)=>'<tr><td>'+t(k)+'</td><td>'+goal[j+4]+'</td><td>'+now[j+4]+'</td><td class="'+(diff[j+4]?'bad':'')+'">'+signed(diff[j+4])+'</td></tr>').join('')+'</tbody></table>'+proofline
+}
+function errors(row,i){
+ let bad=[]
+ if(rows.some((r,j)=>i!==j&&r[0].trim().toUpperCase()===row[0].trim().toUpperCase()))bad.push(0)
+ row.forEach((v,j)=>{const trial=Yoke.examples[0].slice();trial[j]=v;try{Yoke.validate(trial)}catch{bad.push(j)}})
+ return bad
+}
+function render(){
+ $('mode').textContent=demo?t('demo'):t('own')
+ $('cases').replaceChildren()
+ const all=rows.map((r,i)=>{
+   const b=document.createElement('button')
+   b.textContent=r[0].trim()||'#'+(i+1)
+   b.setAttribute('aria-pressed',i===index)
+   b.onclick=()=>{index=i;show()}
+   $('cases').append(b)
+   const bad=errors(r,i)
+   if(i===index)r.forEach((_,j)=>field(j).setAttribute('aria-invalid',bad.includes(j)))
+   if(bad.length){b.classList.add('bad');return null}
+   return Yoke.run(r)
+ })
+ $('out').innerHTML=all[index]?result(all[index]):'<p class="bad">'+t('error')+'</p>'
+ $('add').disabled=rows.length>=40
+ $('remove').disabled=rows.length===1
+ ;['report','save','print'].forEach(k=>$(k).disabled=all.includes(null))
+ $('all').innerHTML=(all.includes(null)?'<p class="bad">'+t('missing')+'</p>':'')+'<table><thead><tr>'+['size','status','yoke','body','left','right'].map(k=>'<th>'+t(k)+'</th>').join('')+'</tr></thead><tbody>'+all.map((a,i)=>a?'<tr><td>'+a.row[0]+'</td><td>'+t(a.state)+(a.conflict?' · '+t('conflict'):'')+'</td>'+a.now.slice(4).map((n,j)=>'<td>'+n+' <span class="'+(a.diff[j+4]?'bad':'')+'">('+signed(a.diff[j+4])+')</span></td>').join('')+'</tr>':'<tr><td>#'+(i+1)+'</td><td colspan="5">'+t('invalid')+'</td></tr>').join('')+'</tbody></table>'
+}
+function save(name,content,format='text/csv'){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([content],{type:format+';charset=utf-8'}))
+ a.download=name
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('inputs').oninput=()=>{
+ rows[index]=Yoke.keys.map((k,i)=>field(i).value);demo=false;render()
+}
+$('lang').onclick=()=>{zh=!zh;localize()}
+$('copy').onclick=()=>{if(confirm(t('replace'))){rows[index].splice(5,4,...rows[index].slice(1,5));demo=false;show()}}
+$('example').onclick=()=>{if(confirm(t('replace'))){rows=structuredClone(Yoke.examples);demo=true;index=0;show()}}
+$('clear').onclick=()=>{if(confirm(t('replace'))){rows[index]=[rows[index][0],...Array(15).fill('')];demo=false;show();field(1).focus()}}
+$('remove').onclick=()=>{if(rows.length>1&&confirm(t('replace'))){rows.splice(index,1);index=Math.max(0,index-1);show()}}
+$('add').onclick=()=>{if(rows.length<40){rows.push(Array(16).fill(''));index=rows.length-1;demo=false;show();field(0).focus()}}
+$('batch').onclick=()=>{$('importBox').hidden=false;$('paste').focus()}
+$('sample').onclick=()=>{if(!$('paste').value||confirm(t('replace')))$('paste').value=Yoke.csv(Yoke.examples)}
+$('cancel').onclick=()=>{$('importBox').hidden=true}
+$('importNow').onclick=()=>{
+ try{const next=Yoke.parse($('paste').value)
+ if(!confirm(t('replace')))return
+ rows=next;demo=false;index=0;$('importBox').hidden=true;$('importError').textContent='';$('paste').value='';show()}
+ catch(e){$('importError').textContent=t('badImport')+' · '+e.message}
+}
+$('save').onclick=()=>save('YokeLedger-input.csv',Yoke.csv(rows))
+$('report').onclick=()=>save('YokeLedger-report.csv','\ufeff'+Yoke.audit(rows))
+$('print').onclick=()=>window.print()
+if(location.protocol==='file:')$('download').hidden=true
+$('download').onclick=()=>{const a=document.createElement('a');a.download='YokeLedger-1.0.html';a.href='./YokeLedger-1.0.html';a.click()}
+localize()
+</script></body></html>
