@@ -2,7 +2,25 @@
 
 **[Try the checker online](https://yokeledger.comet-mink-8698.chatgpt.site/?src=github)** · [Download the offline ZIP](https://github.com/fengmang06-boop/yokeledger/releases/download/v1.0.1/YokeLedger-1.0.1.zip) · [Example CSV](example.csv) · [Expected report](audit.csv)
 
-**Editing a paid pattern?** [Check a 12-column grading sheet](https://yokeledger.comet-mink-8698.chatgpt.site/pattern-check/?src=github) or use the [four-size review with answer key](GRADING.md). The online checker flags the two-stitch error in L and accepts the intentional asymmetry in XL. Test it for free before buying commercial rights.
+## Why are my raglan sleeves two stitches short after picking up?
+
+Try this free tech-editing exercise. A draft tells you to hold 30 stitches per sleeve, pick up 10 at the underarm, then decrease away two temporary gap stitches. The size M table still says 40 stitches after those decreases. Does the body count need to change too?
+
+**Copy this block** into **Grading rows** in the [online pattern checker](https://yokeledger.comet-mink-8698.chatgpt.site/pattern-check/?src=github). Use a new tab if you already have work open. Choose **Check sizes**.
+
+```csv
+size,front,left,back,right,castLeft,castRight,pickLeft,pickRight,statedBody,statedLeft,statedRight
+S,46,26,46,26,6,6,6,6,104,32,32
+M,52,30,52,30,8,8,8,8,120,40,40
+```
+
+**Expected result** — two discrepancies across six totals. S checks out. M has 120 body stitches (52 + 52 + 8 + 8). Each sleeve has 30 + 10 − 2 = **38**. Enter the **net** pickup of 8 in each pickup column. The audit reports −2 on each sleeve and 0 on the body.
+
+Before editing a draft, check **when** the printed total applies. If it describes the count before the decreases, 40 is correct at that point. For this exercise, replace the last two values with 38 and check again. All six totals should agree. Download the audit CSV to see calculated and printed totals side by side.
+
+The 12-column exercise works on the web. The offline app uses the [16-column on-needle example](example.csv). For a second exercise, try [four sizes with deliberately unequal sleeves](GRADING.md).
+
+## Checking stitches on your needles
 
 A total of **164 stitches** can still leave you with uneven sleeves. Compare the four sections separately while the stitches are on your needles. Designers can check the printed totals in up to 40 sizes at a time.
 
@@ -39,7 +57,7 @@ Use this for four-section top-down sweaters without extra shaping at the split. 
 
 ## License and support
 
-I make YokeLedger. Personal use and evaluation are free. The same download covers all features. For paid pattern design, teaching and client reports, [Studio is US$6.90 once](https://buy.stripe.com/5kQ7sL05N0fV7p6gyh8Zq0k) for one person using version 1.0. Payment is processed by Stripe for MENSSKULL. Download and test before purchasing. Keep your successful payment record as proof of license. No separate activation, extra files, subscription or delivery email. A refund ends the license. No redistribution of the software.
+I make YokeLedger. Personal use and evaluation are free. Studio grants commercial use of the existing tools. The 12-column shortcut is available online only. For paid pattern design, teaching and client reports, [Studio is US$6.90 once](https://buy.stripe.com/5kQ7sL05N0fV7p6gyh8Zq0k) for one person using version 1.0. Payment is processed by Stripe for MENSSKULL. Download and test before purchasing. Keep your successful payment record as proof of license. No separate activation, extra files, subscription or delivery email. A refund ends the license. No redistribution of the software.
 
 For support or refund requests, contact service@mensskull.com with the date and purchase email. Keep order and pattern data out of public issues. Do not send payment card details.
 
